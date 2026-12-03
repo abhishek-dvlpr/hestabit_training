@@ -1,0 +1,11 @@
+venv/
+
+src/data/raw/*
+
+src/data/processed/*
+
+!src/data/**/.gitkeep
+
+__pycache__/
+
+.ipynb_checkpoints/
