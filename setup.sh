@@ -15,6 +15,8 @@ pip install pandas numpy matplotlib seaborn scikit-learn jupyter ipykernel
 
 python3 setup_folders.py
 
-python3 download_raw_data.py
+echo "Downloading Titanic dataset ..."
+
+[ -f src/data/raw/titanic.csv ] || wget -O src/data/raw/titanic.csv https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv
 
 echo "setup complete"

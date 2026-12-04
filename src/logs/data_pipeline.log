@@ -1,0 +1,61 @@
+2026-12-03 18:25:15,038 [INFO] run_pipeline:30 Starting data pipeline
+2026-12-03 18:25:15,039 [INFO] load_data:25 Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:25:15,039 [INFO] run_pipeline:33 Pipeline completed successfully
+2026-12-03 18:30:07,329 [INFO] run_pipeline:37 Starting data pipeline
+2026-12-03 18:30:07,332 [INFO] load_data:25 Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:30:07,334 [INFO] remove_duplicates:32 Removed 0 duplicate rows
+2026-12-03 18:30:07,334 [INFO] run_pipeline:40 Pipeline completed successfully
+2026-12-03 18:31:11,576 [INFO] [run_pipeline:37] Starting data pipeline
+2026-12-03 18:31:11,578 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:31:11,580 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 18:31:11,580 [INFO] [run_pipeline:40] Pipeline completed successfully
+2026-12-03 18:36:41,209 [INFO] [run_pipeline:41] Starting data pipeline
+2026-12-03 18:36:41,211 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:36:41,212 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 18:36:41,213 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 18:36:41,213 [INFO] [run_pipeline:47] Pipeline completed successfully
+2026-12-03 18:38:21,026 [INFO] [run_pipeline:48] Starting data pipeline
+2026-12-03 18:38:21,027 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:38:21,028 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 18:38:21,029 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 18:38:21,031 [INFO] [handle_missing_values:43] Missing After: {}
+2026-12-03 18:38:21,031 [INFO] [run_pipeline:54] Pipeline completed successfully
+2026-12-03 18:39:04,129 [INFO] [run_pipeline:48] Starting data pipeline
+2026-12-03 18:39:04,130 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:39:04,131 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 18:39:04,132 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 18:39:04,134 [INFO] [handle_missing_values:43] Missing After: 0
+2026-12-03 18:39:04,134 [INFO] [run_pipeline:54] Pipeline completed successfully
+2026-12-03 18:56:00,515 [INFO] [run_pipeline:63] Starting data pipeline
+2026-12-03 18:56:00,517 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 18:56:00,518 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 18:56:00,519 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 18:56:00,521 [INFO] [handle_missing_values:43] Missing After: 0
+2026-12-03 19:00:12,265 [INFO] [run_pipeline:67] Starting data pipeline
+2026-12-03 19:00:12,267 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 19:00:12,268 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 19:00:12,269 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 19:00:12,270 [INFO] [handle_missing_values:43] Missing After: 0
+2026-12-03 19:05:23,769 [INFO] [run_pipeline:66] Starting data pipeline
+2026-12-03 19:05:23,770 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 19:05:23,771 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 19:05:23,772 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 19:05:23,774 [INFO] [handle_missing_values:43] Missing After: 0
+2026-12-03 19:09:05,825 [INFO] [run_pipeline:66] Starting data pipeline
+2026-12-03 19:09:05,826 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-03 19:09:05,827 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-03 19:09:05,828 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-03 19:09:05,829 [INFO] [handle_missing_values:43] Missing After: 0
+2026-12-03 19:09:05,831 [INFO] [cap_outliers:56] Capped 116 outliers to [-26.724, 65.6344] in column Fare
+2026-12-03 19:09:05,833 [INFO] [save_data:62] Data saved to /home/abhisheksingh/Training/Project/src/data/processed/final.csv with rows 891 and cols 12
+2026-12-03 19:09:05,833 [INFO] [run_pipeline:74] Pipeline completed successfully
+2026-12-04 08:19:02,714 [INFO] [run_pipeline:66] __________________________________________
+2026-12-04 08:19:02,714 [INFO] [run_pipeline:67] Starting data pipeline
+2026-12-04 08:19:02,719 [INFO] [load_data:25] Data loaded from /home/abhisheksingh/Training/Project/src/data/raw/titanic.csv with rows 891 and cols 12
+2026-12-04 08:19:02,721 [INFO] [remove_duplicates:32] Removed 0 duplicate rows
+2026-12-04 08:19:02,721 [INFO] [handle_missing_values:37] Missing Before: {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+2026-12-04 08:19:02,723 [INFO] [handle_missing_values:43] Missing After: 0
+2026-12-04 08:19:02,725 [INFO] [cap_outliers:56] Capped 116 outliers to [-26.724, 65.6344] in column Fare
+2026-12-04 08:19:02,728 [INFO] [save_data:62] Data saved to /home/abhisheksingh/Training/Project/src/data/processed/final.csv with rows 891 and cols 12
+2026-12-04 08:19:02,728 [INFO] [run_pipeline:75] Pipeline completed successfully
+2026-12-04 08:19:02,728 [INFO] [run_pipeline:76] __________________________________________

@@ -1,6 +1,6 @@
 venv/
 
-src/data/raw/*
+# src/data/raw/*
 
 src/data/processed/*
 
