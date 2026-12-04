@@ -1,0 +1,131 @@
+2026-12-04 17:57:16,873 [INFO] [load_data:30] Loaded X_train (712, 29)
+2026-12-04 17:57:16,873 [INFO] [<module>:54] After correlation step: (712, 29)
+2026-12-04 17:57:16,875 [INFO] [drop_correlated:44] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-04 17:57:16,876 [INFO] [drop_correlated:48] Dropped by correlation: ['Fare_log']
+2026-12-04 17:57:16,876 [INFO] [<module>:57] After correlation step: (712, 28)
+2026-12-04 18:00:33,926 [INFO] [load_data:60] Loaded X_train (712, 29)
+2026-12-04 18:00:33,926 [INFO] [<module>:84] After correlation step: (712, 29)
+2026-12-04 18:00:33,928 [INFO] [drop_correlated:74] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-04 18:00:33,929 [INFO] [drop_correlated:78] Dropped by correlation: ['Fare_log']
+2026-12-04 18:00:33,929 [INFO] [<module>:87] After correlation step: (712, 28)
+2026-12-04 18:00:33,929 [INFO] [<module>:89] Step 2: Mutual information
+2026-12-04 18:00:34,024 [INFO] [mutual_information:31] Mutual information top 5: {'Title_Mr': 0.182, 'Fare': 0.156, 'Sex_male': 0.134, 'FarePerPerson': 0.134, 'Age_x_Pclass': 0.102}
+2026-12-04 18:00:34,024 [INFO] [mutual_information:32] Features with MI = 0: ['IsMother', 'Title_Rare', 'Embarked_Q', 'AgeGroup_child', 'Sex_Pclass_female_3']
+2026-12-04 18:00:34,147 [INFO] [mutual_information:42] MI plot saved to mutual_information.png
+2026-12-04 18:00:34,148 [INFO] [<module>:91] All MI scores:
+Title_Mr               0.182
+Fare                   0.156
+Sex_male               0.134
+FarePerPerson          0.134
+Age_x_Pclass           0.102
+Title_Miss             0.086
+Sex_Pclass_male_3      0.082
+Has_Cabin              0.072
+FamilySize             0.062
+Sex_Pclass_female_2    0.060
+Title_Mrs              0.059
+Pclass                 0.054
+NameLength             0.050
+Age                    0.037
+Parch                  0.034
+Sex_Pclass_male_2      0.033
+AgeGroup_senior        0.026
+Embarked_S             0.026
+IsChild                0.023
+SibSp                  0.023
+IsAlone                0.016
+AgeGroup_teen          0.015
+Sex_Pclass_male_1      0.008
+IsMother               0.000
+Title_Rare             0.000
+Embarked_Q             0.000
+AgeGroup_child         0.000
+Sex_Pclass_female_3    0.000
+2026-12-04 18:05:49,441 [INFO] [load_data:60] Loaded X_train (712, 29)
+2026-12-04 18:05:49,441 [INFO] [<module>:86] After correlation step: (712, 29)
+2026-12-04 18:05:49,444 [INFO] [drop_correlated:74] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-04 18:05:49,448 [INFO] [drop_correlated:79] Top correlated pairs:
+Fare      Fare_log          0.91
+IsChild   AgeGroup_child    0.90
+SibSp     FamilySize        0.87
+Sex_male  Title_Mr          0.87
+Parch     FamilySize        0.79
+2026-12-04 18:05:49,448 [INFO] [drop_correlated:80] Dropped by correlation: ['Fare_log']
+2026-12-04 18:05:49,448 [INFO] [<module>:89] After correlation step: (712, 28)
+2026-12-04 18:05:49,448 [INFO] [<module>:91] Step 2: Mutual information
+2026-12-04 18:05:49,554 [INFO] [mutual_information:31] Mutual information top 5: {'Title_Mr': 0.182, 'Fare': 0.156, 'Sex_male': 0.134, 'FarePerPerson': 0.134, 'Age_x_Pclass': 0.102}
+2026-12-04 18:05:49,555 [INFO] [mutual_information:32] Features with MI = 0: ['IsMother', 'Title_Rare', 'Embarked_Q', 'AgeGroup_child', 'Sex_Pclass_female_3']
+2026-12-04 18:05:49,680 [INFO] [mutual_information:42] MI plot saved to mutual_information.png
+2026-12-04 18:05:49,680 [INFO] [<module>:93] All MI scores:
+Title_Mr               0.182
+Fare                   0.156
+Sex_male               0.134
+FarePerPerson          0.134
+Age_x_Pclass           0.102
+Title_Miss             0.086
+Sex_Pclass_male_3      0.082
+Has_Cabin              0.072
+FamilySize             0.062
+Sex_Pclass_female_2    0.060
+Title_Mrs              0.059
+Pclass                 0.054
+NameLength             0.050
+Age                    0.037
+Parch                  0.034
+Sex_Pclass_male_2      0.033
+AgeGroup_senior        0.026
+Embarked_S             0.026
+IsChild                0.023
+SibSp                  0.023
+IsAlone                0.016
+AgeGroup_teen          0.015
+Sex_Pclass_male_1      0.008
+IsMother               0.000
+Title_Rare             0.000
+Embarked_Q             0.000
+AgeGroup_child         0.000
+Sex_Pclass_female_3    0.000
+2026-12-04 18:15:31,570 [INFO] [load_data:60] Loaded X_train (712, 29)
+2026-12-04 18:15:31,571 [INFO] [<module>:86] After correlation step: (712, 29)
+2026-12-04 18:15:31,573 [INFO] [drop_correlated:74] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-04 18:15:31,576 [INFO] [drop_correlated:79] Top correlated pairs:
+Fare      Fare_log          0.91
+IsChild   AgeGroup_child    0.90
+SibSp     FamilySize        0.87
+Sex_male  Title_Mr          0.87
+Parch     FamilySize        0.79
+2026-12-04 18:15:31,576 [INFO] [drop_correlated:80] Dropped by correlation: ['Fare_log']
+2026-12-04 18:15:31,577 [INFO] [<module>:89] After correlation step: (712, 28)
+2026-12-04 18:15:31,577 [INFO] [<module>:91] Step 2: Mutual information
+2026-12-04 18:15:31,678 [INFO] [mutual_information:31] Mutual information top 5: {'Title_Mr': 0.182, 'Fare': 0.156, 'Sex_male': 0.134, 'FarePerPerson': 0.134, 'Age_x_Pclass': 0.102}
+2026-12-04 18:15:31,678 [INFO] [mutual_information:32] Features with MI = 0: ['IsMother', 'Title_Rare', 'Embarked_Q', 'AgeGroup_child', 'Sex_Pclass_female_3']
+2026-12-04 18:15:31,796 [INFO] [mutual_information:42] MI plot saved to mutual_information.png
+2026-12-04 18:15:31,797 [INFO] [<module>:93] All MI scores:
+Title_Mr               0.182
+Fare                   0.156
+Sex_male               0.134
+FarePerPerson          0.134
+Age_x_Pclass           0.102
+Title_Miss             0.086
+Sex_Pclass_male_3      0.082
+Has_Cabin              0.072
+FamilySize             0.062
+Sex_Pclass_female_2    0.060
+Title_Mrs              0.059
+Pclass                 0.054
+NameLength             0.050
+Age                    0.037
+Parch                  0.034
+Sex_Pclass_male_2      0.033
+AgeGroup_senior        0.026
+Embarked_S             0.026
+IsChild                0.023
+SibSp                  0.023
+IsAlone                0.016
+AgeGroup_teen          0.015
+Sex_Pclass_male_1      0.008
+IsMother               0.000
+Title_Rare             0.000
+Embarked_Q             0.000
+AgeGroup_child         0.000
+Sex_Pclass_female_3    0.000

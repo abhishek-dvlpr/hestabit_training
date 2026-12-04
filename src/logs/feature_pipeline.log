@@ -1,0 +1,90 @@
+2026-12-04 16:04:10,300 [INFO] [<module>:100] Feature pipeline started
+2026-12-04 16:04:10,302 [INFO] [load_data:29] Loaded data from /home/abhisheksingh/Training/Project/src/data/processed/final.csv: 891 rows, 12 columns
+2026-12-04 16:04:10,303 [INFO] [create_features:41] FamilySize, IsAlone created: 537 passengers travelling alone
+2026-12-04 16:04:10,306 [INFO] [create_features:46] Title created: {'Mr': 517, 'Miss': 185, 'Mrs': 126, 'Master': 40, 'Rare': 23}
+2026-12-04 16:04:10,306 [INFO] [create_features:50] Fare_log created: skew 1.08 -> -0.24
+2026-12-04 16:04:10,307 [INFO] [create_features:60] AgeGroup created: {'adult': 752, 'child': 68, 'teen': 45, 'senior': 26}
+2026-12-04 16:04:10,308 [INFO] [create_features:75] Created 10 new features: ['FamilySize', 'IsAlone', 'Title', 'Fare_log', 'FarePerPerson', 'AgeGroup', 'IsChild', 'Sex_Pclass', 'Age_x_Pclass', 'NameLength']
+2026-12-04 16:04:10,308 [INFO] [create_features:76] Shape after feature creation: (891, 22)
+2026-12-04 16:04:10,340 [INFO] [split_data:94] Split done: train (712, 21), test (179, 21)
+2026-12-04 16:04:10,340 [INFO] [split_data:95] Survival rate: train 38.3%, test 38.5%
+2026-12-04 16:04:10,340 [INFO] [<module>:104] Feature pipeline finished
+2026-12-04 16:06:32,548 [INFO] [<module>:101] Feature pipeline started
+2026-12-04 16:06:32,550 [INFO] [load_data:29] Loaded data from /home/abhisheksingh/Training/Project/src/data/processed/final.csv: 891 rows, 12 columns
+2026-12-04 16:06:32,551 [INFO] [create_features:38] FamilySize created: min 1, max 11
+2026-12-04 16:06:32,551 [INFO] [create_features:42] FamilySize, IsAlone created: 537 passengers travelling alone
+2026-12-04 16:06:32,553 [INFO] [create_features:47] Title created: {'Mr': 517, 'Miss': 185, 'Mrs': 126, 'Master': 40, 'Rare': 23}
+2026-12-04 16:06:32,554 [INFO] [create_features:51] Fare_log created: skew 1.08 -> -0.24
+2026-12-04 16:06:32,555 [INFO] [create_features:61] AgeGroup created: {'adult': 752, 'child': 68, 'teen': 45, 'senior': 26}
+2026-12-04 16:06:32,556 [INFO] [create_features:76] Created 10 new features: ['FamilySize', 'IsAlone', 'Title', 'Fare_log', 'FarePerPerson', 'AgeGroup', 'IsChild', 'Sex_Pclass', 'Age_x_Pclass', 'NameLength']
+2026-12-04 16:06:32,556 [INFO] [create_features:77] Shape after feature creation: (891, 22)
+2026-12-04 16:06:32,570 [INFO] [split_data:95] Split done: train (712, 21), test (179, 21)
+2026-12-04 16:06:32,570 [INFO] [split_data:96] Survival rate: train 38.3%, test 38.5%
+2026-12-04 16:06:32,570 [INFO] [<module>:105] Feature pipeline finished
+2026-12-04 16:08:22,960 [INFO] [<module>:106] Feature pipeline started
+2026-12-04 16:08:22,962 [INFO] [load_data:29] Loaded data from /home/abhisheksingh/Training/Project/src/data/processed/final.csv: 891 rows, 12 columns
+2026-12-04 16:08:22,963 [INFO] [create_features:38] FamilySize created: min 1, max 11
+2026-12-04 16:08:22,963 [INFO] [create_features:42] FamilySize, IsAlone created: 537 passengers travelling alone
+2026-12-04 16:08:22,965 [INFO] [create_features:47] Title created: {'Mr': 517, 'Miss': 185, 'Mrs': 126, 'Master': 40, 'Rare': 23}
+2026-12-04 16:08:22,965 [INFO] [create_features:51] Fare_log created: skew 1.08 -> -0.24
+2026-12-04 16:08:22,966 [INFO] [create_features:55] FarePerPerson created: min 0.0, max 65.6344
+2026-12-04 16:08:22,967 [INFO] [create_features:62] AgeGroup created: {'adult': 752, 'child': 68, 'teen': 45, 'senior': 26}
+2026-12-04 16:08:22,967 [INFO] [create_features:66] IsChild created: 83 children passengers
+2026-12-04 16:08:22,968 [INFO] [create_features:70] Sex_Pclass created: {'male_3': 347, 'female_3': 144, 'male_1': 122, 'male_2': 108, 'female_1': 94, 'female_2': 76}
+2026-12-04 16:08:22,968 [INFO] [create_features:74] Age_x_Pclass created: min 0.92, max 222.0
+2026-12-04 16:08:22,968 [INFO] [create_features:78] NameLength created: min 12, max 82
+2026-12-04 16:08:22,968 [INFO] [create_features:81] Created 10 new features: ['FamilySize', 'IsAlone', 'Title', 'Fare_log', 'FarePerPerson', 'AgeGroup', 'IsChild', 'Sex_Pclass', 'Age_x_Pclass', 'NameLength']
+2026-12-04 16:08:22,968 [INFO] [create_features:82] Shape after feature creation: (891, 22)
+2026-12-04 16:08:22,995 [INFO] [split_data:100] Split done: train (712, 21), test (179, 21)
+2026-12-04 16:08:22,995 [INFO] [split_data:101] Survival rate: train 38.3%, test 38.5%
+2026-12-04 16:08:22,995 [INFO] [<module>:110] Feature pipeline finished
+2026-12-04 17:28:51,752 [INFO] [<module>:153] Feature pipeline started
+2026-12-04 17:28:51,754 [INFO] [load_data:41] Loaded data from /home/abhisheksingh/Training/Project/src/data/processed/final.csv: 891 rows, 12 columns
+2026-12-04 17:28:51,755 [INFO] [create_features:50] FamilySize created: min 1, max 11
+2026-12-04 17:28:51,755 [INFO] [create_features:54] FamilySize, IsAlone created: 537 passengers travelling alone
+2026-12-04 17:28:51,757 [INFO] [create_features:59] Title created: {'Mr': 517, 'Miss': 185, 'Mrs': 126, 'Master': 40, 'Rare': 23}
+2026-12-04 17:28:51,758 [INFO] [create_features:63] Fare_log created: skew 1.08 -> -0.24
+2026-12-04 17:28:51,758 [INFO] [create_features:67] FarePerPerson created: min 0.0, max 65.6344
+2026-12-04 17:28:51,759 [INFO] [create_features:74] AgeGroup created: {'adult': 752, 'child': 68, 'teen': 45, 'senior': 26}
+2026-12-04 17:28:51,759 [INFO] [create_features:78] IsChild created: 83 children passengers
+2026-12-04 17:28:51,760 [INFO] [create_features:82] Sex_Pclass created: {'male_3': 347, 'female_3': 144, 'male_1': 122, 'male_2': 108, 'female_1': 94, 'female_2': 76}
+2026-12-04 17:28:51,760 [INFO] [create_features:86] Age_x_Pclass created: min 0.92, max 222.0
+2026-12-04 17:28:51,760 [INFO] [create_features:90] NameLength created: min 12, max 82
+2026-12-04 17:28:51,761 [INFO] [create_features:93] IsMother created: 55 mothers passengers
+2026-12-04 17:28:51,761 [INFO] [create_features:96] Created 11 new features: ['FamilySize', 'IsAlone', 'Title', 'Fare_log', 'FarePerPerson', 'AgeGroup', 'IsChild', 'Sex_Pclass', 'Age_x_Pclass', 'NameLength', 'IsMother']
+2026-12-04 17:28:51,761 [INFO] [create_features:97] Shape after feature creation: (891, 23)
+2026-12-04 17:28:51,775 [INFO] [split_data:115] Split done: train (712, 22), test (179, 22)
+2026-12-04 17:28:51,775 [INFO] [split_data:116] Survival rate: train 38.3%, test 38.5%
+2026-12-04 17:28:51,776 [INFO] [encode_features:124] Dropped ID/text columns: ['PassengerId', 'Name', 'Ticket']
+2026-12-04 17:28:51,779 [INFO] [encode_features:130] Encoder fitted on train: 5 columns -> 15 one-hot columns
+2026-12-04 17:28:51,824 [INFO] [encode_features:142] After encoding: train (712, 29), test (179, 29)
+2026-12-04 17:28:51,825 [INFO] [encode_features:147] Encoder saved to ../models/encoder.pkl
+2026-12-04 17:28:51,825 [INFO] [<module>:158] Feature pipeline finished
+2026-12-04 17:28:51,832 [INFO] [<module>:165] Saved train/test files to ../data/processed/features
+2026-12-04 17:47:33,510 [INFO] [<module>:199] Feature pipeline started
+2026-12-04 17:47:33,512 [INFO] [load_data:53] Loaded data from /home/abhisheksingh/Training/Project/src/data/processed/final.csv: 891 rows, 12 columns
+2026-12-04 17:47:33,514 [INFO] [create_features:62] FamilySize created: min 1, max 11
+2026-12-04 17:47:33,514 [INFO] [create_features:66] FamilySize, IsAlone created: 537 passengers travelling alone
+2026-12-04 17:47:33,516 [INFO] [create_features:71] Title created: {'Mr': 517, 'Miss': 185, 'Mrs': 126, 'Master': 40, 'Rare': 23}
+2026-12-04 17:47:33,516 [INFO] [create_features:75] Fare_log created: skew 1.08 -> -0.24
+2026-12-04 17:47:33,516 [INFO] [create_features:79] FarePerPerson created: min 0.0, max 65.6344
+2026-12-04 17:47:33,517 [INFO] [create_features:86] AgeGroup created: {'adult': 752, 'child': 68, 'teen': 45, 'senior': 26}
+2026-12-04 17:47:33,517 [INFO] [create_features:90] IsChild created: 83 children passengers
+2026-12-04 17:47:33,518 [INFO] [create_features:94] Sex_Pclass created: {'male_3': 347, 'female_3': 144, 'male_1': 122, 'male_2': 108, 'female_1': 94, 'female_2': 76}
+2026-12-04 17:47:33,518 [INFO] [create_features:98] Age_x_Pclass created: min 0.92, max 222.0
+2026-12-04 17:47:33,519 [INFO] [create_features:102] NameLength created: min 12, max 82
+2026-12-04 17:47:33,519 [INFO] [create_features:105] IsMother created: 55 mothers passengers
+2026-12-04 17:47:33,519 [INFO] [create_features:108] Created 11 new features: ['FamilySize', 'IsAlone', 'Title', 'Fare_log', 'FarePerPerson', 'AgeGroup', 'IsChild', 'Sex_Pclass', 'Age_x_Pclass', 'NameLength', 'IsMother']
+2026-12-04 17:47:33,519 [INFO] [create_features:109] Shape after feature creation: (891, 23)
+2026-12-04 17:47:33,534 [INFO] [split_data:127] Split done: train (712, 22), test (179, 22)
+2026-12-04 17:47:33,534 [INFO] [split_data:128] Survival rate: train 38.3%, test 38.5%
+2026-12-04 17:47:33,534 [INFO] [encode_features:136] Dropped ID/text columns: ['PassengerId', 'Name', 'Ticket']
+2026-12-04 17:47:33,536 [INFO] [encode_features:142] Encoder fitted on train: 5 columns -> 15 one-hot columns
+2026-12-04 17:47:33,540 [INFO] [encode_features:154] After encoding: train (712, 29), test (179, 29)
+2026-12-04 17:47:33,540 [INFO] [encode_features:159] Encoder saved to ../models/encoder.pkl
+2026-12-04 17:47:33,546 [INFO] [save_data:194] Saved X_train_encoded.csv and X_test_encoded.csv to ../data/processed/features
+2026-12-04 17:47:33,548 [INFO] [scale_features:173] Scaler fitted on train for 10 numeric columns
+2026-12-04 17:47:33,550 [INFO] [scale_features:178] After scaling: train (712, 29), test (179, 29)
+2026-12-04 17:47:33,550 [INFO] [scale_features:183] Scaler saved to ../models/scaler.pkl
+2026-12-04 17:47:33,561 [INFO] [save_data:194] Saved X_train_scaled.csv and X_test_scaled.csv to ../data/processed/features
+2026-12-04 17:47:33,561 [INFO] [<module>:210] Feature pipeline finished
