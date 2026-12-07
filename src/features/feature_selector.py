@@ -1,8 +1,12 @@
+import json
 import logging
 import numpy as np
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.feature_selection import RFECV
+from sklearn.linear_model import LogisticRegression
 
 import matplotlib
 matplotlib.use("Agg")
@@ -80,6 +84,42 @@ def drop_correlated(X_train, threshold=CORR_THRESHOLD):
     log.info(f"Dropped by correlation: {to_drop}")
     return to_drop
 
+def rfe_selection(X_train, y_train):
+    # डेटा को 5 हिस्सों में बाँटो (cross-validation के लिए)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+    # मॉडल हर बार सबसे कमज़ोर फ़ीचर हटाएगा,
+    # और जिस गिनती पर accuracy सबसे ज़्यादा, वही फ़ीचर्स रखेगा
+    rfecv = RFECV(
+        estimator=LogisticRegression(max_iter=5000),
+        step=1,
+        cv=cv,
+        scoring="accuracy",
+    )
+    rfecv.fit(X_train, y_train)
+
+    # चुने गए फ़ीचर्स और हर फ़ीचर की रैंक (1 = चुना गया)
+    selected = X_train.columns[rfecv.support_].tolist()
+    ranking = pd.Series(rfecv.ranking_, index=X_train.columns).sort_values()
+
+    log.info(f"RFE best number of features: {rfecv.n_features_}")
+    log.info(f"RFE selected: {selected}")
+    log.info(f"RFE ranking:\n{ranking.to_string()}")
+
+    return selected
+
+def compare_feature_sets(X_train, y_train, feature_sets):
+    # Same model, same CV — sirf features badal ke dekho accuracy kya aati hai
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+    results = {}
+    for name, cols in feature_sets.items():
+        score = cross_val_score(
+            LogisticRegression(max_iter=5000), X_train[cols], y_train, cv=cv
+        ).mean()
+        results[name] = round(score, 4)
+        log.info(f"{name:<20} ({len(cols):>2} features): CV accuracy {score:.4f}")
+    return results
+
 
 if __name__ == "__main__":
     X_train, y_train = load_data()
@@ -91,3 +131,20 @@ if __name__ == "__main__":
     log.info("Step 2: Mutual information")
     mi = mutual_information(X_reduced, y_train)
     log.info(f"All MI scores:\n{mi.round(3).to_string()}")
+
+    log.info("Step 3: RFE")
+    selected_features = rfe_selection(X_reduced, y_train)
+    log.info(f"Selected features by RFE: {selected_features}")
+
+    log.info("Step 4: Compare feature sets")
+    k = len(selected_features)               # RFE ne jitne chune
+    mi_top = mi.head(k).index.tolist() 
+    compare_feature_sets(X_train, y_train, {
+        "All features": X_train.columns.tolist(),
+        "After correlation": X_reduced.columns.tolist(),
+        "MI top": mi_top,
+        "RFE selected": selected_features,
+    })
+    log.info("Feature selection pipeline completed")
+    with open("selected_features.json", "w") as f:
+        json.dump(selected_features, f, indent=2)
