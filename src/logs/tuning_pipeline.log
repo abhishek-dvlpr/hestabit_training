@@ -1,0 +1,37 @@
+2026-12-08 11:52:27,907 [INFO] [<module>:132] Tuning pipeline started
+2026-12-08 11:53:03,919 [INFO] [<module>:134] Tuning pipeline started
+2026-12-08 11:53:03,924 [INFO] [load_data:47] Loaded train (712, 13), test (179, 13)
+2026-12-08 11:53:05,198 [INFO] [tune_model:105] LogisticRegression: {'best_params': {'C': 7.114476009343421}, 'cv_f1': 0.7712, 'train_f1': 0.7796, 'f1_gap': 0.0085}
+2026-12-08 11:54:14,491 [INFO] [tune_model:105] RandomForest: {'best_params': {'n_estimators': 404, 'max_depth': 10, 'min_samples_leaf': 1}, 'cv_f1': 0.7723, 'train_f1': 0.9411, 'f1_gap': 0.1688}
+2026-12-08 11:54:58,549 [INFO] [tune_model:105] XGBoost: {'best_params': {'n_estimators': 303, 'max_depth': 2, 'learning_rate': 0.20442074903302976, 'subsample': 0.9460975092906115, 'reg_lambda': 6.405379560129003}, 'cv_f1': 0.7783, 'train_f1': 0.8684, 'f1_gap': 0.0901}
+2026-12-08 11:54:58,550 [INFO] [compare_with_baseline:118] LogisticRegression: CV F1 0.7664 -> 0.7712 (+0.0048)
+2026-12-08 11:54:58,550 [INFO] [compare_with_baseline:118] RandomForest: CV F1 0.7516 -> 0.7723 (+0.0207)
+2026-12-08 11:54:58,551 [INFO] [compare_with_baseline:118] XGBoost: CV F1 0.7549 -> 0.7783 (+0.0234)
+2026-12-08 11:54:59,325 [INFO] [<module>:146] Best tuned model: XGBoost, test scores: {'accuracy': 0.7821, 'precision': 0.7586, 'recall': 0.6377, 'f1': 0.6929, 'roc_auc': 0.8163}
+2026-12-08 11:54:59,328 [INFO] [<module>:152] Tuning pipeline finished
+2026-12-08 12:01:28,228 [INFO] [<module>:148] Tuning pipeline started
+2026-12-08 12:01:28,234 [INFO] [load_data:48] Loaded train (712, 13), test (179, 13)
+2026-12-08 12:01:30,531 [INFO] [tune_model:119] LogisticRegression: {'best_params': {'C': 7.114476009343421}, 'cv_f1': 0.7712, 'train_f1': 0.7796, 'f1_gap': 0.0085}
+2026-12-08 12:02:38,909 [INFO] [tune_model:119] RandomForest: {'best_params': {'n_estimators': 404, 'max_depth': 10, 'min_samples_leaf': 1}, 'cv_f1': 0.7723, 'train_f1': 0.9411, 'f1_gap': 0.1688}
+2026-12-08 12:03:08,462 [INFO] [tune_model:119] XGBoost: {'best_params': {'n_estimators': 303, 'max_depth': 2, 'learning_rate': 0.20442074903302976, 'subsample': 0.9460975092906115, 'reg_lambda': 6.405379560129003}, 'cv_f1': 0.7783, 'train_f1': 0.8684, 'f1_gap': 0.0901}
+2026-12-08 12:04:22,009 [INFO] [tune_model:119] NeuralNetwork: {'best_params': {'hidden_layers': '64-32', 'alpha': 0.21368329072358744, 'learning_rate_init': 0.00026587543983272726}, 'cv_f1': 0.7802, 'train_f1': 0.8324, 'f1_gap': 0.0522}
+2026-12-08 12:04:22,009 [INFO] [compare_with_baseline:132] LogisticRegression: CV F1 0.7664 -> 0.7712 (+0.0048)
+2026-12-08 12:04:22,009 [INFO] [compare_with_baseline:132] RandomForest: CV F1 0.7516 -> 0.7723 (+0.0207)
+2026-12-08 12:04:22,009 [INFO] [compare_with_baseline:132] XGBoost: CV F1 0.7549 -> 0.7783 (+0.0234)
+2026-12-08 12:04:22,009 [INFO] [compare_with_baseline:132] NeuralNetwork: CV F1 0.751 -> 0.7802 (+0.0292)
+2026-12-08 12:04:23,027 [INFO] [<module>:160] Best tuned model: NeuralNetwork, test scores: {'accuracy': 0.8045, 'precision': 0.7931, 'recall': 0.6667, 'f1': 0.7244, 'roc_auc': 0.8552}
+2026-12-08 12:04:23,033 [INFO] [<module>:166] Tuning pipeline finished
+2026-12-08 12:12:44,162 [INFO] [<module>:164] Tuning pipeline started
+2026-12-08 12:12:44,168 [INFO] [load_data:49] Loaded train (712, 13), test (179, 13)
+2026-12-08 12:12:46,790 [INFO] [tune_model:120] LogisticRegression: {'best_params': {'C': 7.114476009343421}, 'cv_f1': 0.7712, 'train_f1': 0.7796, 'f1_gap': 0.0085}
+2026-12-08 12:13:55,260 [INFO] [tune_model:120] RandomForest: {'best_params': {'n_estimators': 404, 'max_depth': 10, 'min_samples_leaf': 1}, 'cv_f1': 0.7723, 'train_f1': 0.9411, 'f1_gap': 0.1688}
+2026-12-08 12:14:32,084 [INFO] [tune_model:120] XGBoost: {'best_params': {'n_estimators': 303, 'max_depth': 2, 'learning_rate': 0.20442074903302976, 'subsample': 0.9460975092906115, 'reg_lambda': 6.405379560129003}, 'cv_f1': 0.7783, 'train_f1': 0.8684, 'f1_gap': 0.0901}
+2026-12-08 12:15:44,514 [INFO] [tune_model:120] NeuralNetwork: {'best_params': {'hidden_layers': '64-32', 'alpha': 0.21368329072358744, 'learning_rate_init': 0.00026587543983272726}, 'cv_f1': 0.7802, 'train_f1': 0.8324, 'f1_gap': 0.0522}
+2026-12-08 12:15:44,514 [INFO] [compare_with_baseline:148] LogisticRegression: CV F1 0.7664 -> 0.7712 (+0.0048)
+2026-12-08 12:15:44,514 [INFO] [compare_with_baseline:148] RandomForest: CV F1 0.7516 -> 0.7723 (+0.0207)
+2026-12-08 12:15:44,514 [INFO] [compare_with_baseline:148] XGBoost: CV F1 0.7549 -> 0.7783 (+0.0234)
+2026-12-08 12:15:44,514 [INFO] [compare_with_baseline:148] NeuralNetwork: CV F1 0.751 -> 0.7802 (+0.0292)
+2026-12-08 12:15:44,514 [INFO] [<module>:173] Step 3: Pick best tuned model (highest CV F1 with gap <= 0.05), test once
+2026-12-08 12:15:44,514 [INFO] [pick_best_model:128] Skipped for overfitting (gap > 0.05): ['RandomForest', 'XGBoost', 'NeuralNetwork']
+2026-12-08 12:15:44,527 [INFO] [<module>:177] Best tuned model: LogisticRegression, test scores: {'accuracy': 0.8324, 'precision': 0.8305, 'recall': 0.7101, 'f1': 0.7656, 'roc_auc': 0.8692}
+2026-12-08 12:15:44,529 [INFO] [<module>:183] Tuning pipeline finished
