@@ -1,0 +1,7 @@
+Pclass,Sex,passengers,errors,error_rate,false_pos,false_neg,actual_survival
+1,female,15,1,0.067,1,0,0.933
+1,male,30,11,0.367,3,8,0.367
+2,female,18,1,0.056,1,0,0.944
+2,male,16,2,0.125,0,2,0.188
+3,female,28,9,0.321,5,4,0.5
+3,male,72,6,0.083,0,6,0.139

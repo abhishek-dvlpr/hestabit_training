@@ -1,0 +1,31 @@
+2026-12-08 13:52:40,624 [INFO] [<module>:85] SHAP analysis started
+2026-12-08 13:57:14,898 [INFO] [<module>:85] SHAP analysis started
+2026-12-08 13:57:14,903 [INFO] [load_data_and_model:44] Loaded model: LogisticRegression, 13 features
+2026-12-08 13:57:14,904 [INFO] [<module>:89] Step 1: SHAP values on the test set
+2026-12-08 13:57:54,206 [INFO] [<module>:99] SHAP analysis started
+2026-12-08 13:57:54,211 [INFO] [load_data_and_model:44] Loaded model: LogisticRegression, 13 features
+2026-12-08 13:57:54,212 [INFO] [<module>:103] Step 1: SHAP values on the test set
+2026-12-08 13:57:54,212 [WARNING] [__init__:60] Background dataset has 712 samples but max_samples=100. Subsampling to 100 samples for SHAP value computation. To use all samples, set max_samples=712 when initializing the masker.
+2026-12-08 13:57:54,222 [INFO] [compute_shap:58] SHAP values computed for 179 test passengers
+2026-12-08 13:57:54,779 [INFO] [save_shap_plots:75] Saved shap_summary.png, shap_importance.png, shap_waterfall_passenger0.png
+2026-12-08 13:57:54,779 [INFO] [<module>:107] Step 2: Feature rankings (SHAP and permutation)
+2026-12-08 13:57:55,619 [INFO] [permutation_ranking:95] Saved permutation_importance.png
+2026-12-08 13:57:55,620 [INFO] [<module>:110] Top 5 by SHAP: {'Title_Mr': 1.2747, 'Pclass': 0.5107, 'FamilySize': 0.4732, 'Has_Cabin': 0.4662, 'Fare': 0.3098}
+2026-12-08 13:57:55,620 [INFO] [<module>:111] Top 5 by permutation: {'Title_Mr': 0.2125, 'FamilySize': 0.0539, 'Age': 0.0463, 'Sex_Pclass_male_1': 0.0291, 'Embarked_S': 0.0263}
+2026-12-08 13:57:55,620 [INFO] [<module>:113] Step 3: Save rankings
+2026-12-08 13:57:55,624 [INFO] [<module>:119] Feature importance:
+                     shap_mean_abs  permutation_f1_drop
+Title_Mr                    1.2747               0.2125
+Pclass                      0.5107               0.0184
+FamilySize                  0.4732               0.0539
+Has_Cabin                   0.4662               0.0151
+Fare                        0.3098               0.0110
+Sex_Pclass_male_1           0.2984               0.0291
+Age                         0.2753               0.0463
+Sex_male                    0.2479               0.0237
+Sex_Pclass_female_3         0.2199              -0.0012
+Embarked_S                  0.2142               0.0263
+Sex_Pclass_female_2         0.1648               0.0038
+Sex_Pclass_male_2           0.1626               0.0101
+Title_Rare                  0.1055               0.0145
+2026-12-08 13:57:55,624 [INFO] [<module>:120] SHAP analysis finished

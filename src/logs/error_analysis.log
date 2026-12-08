@@ -1,0 +1,19 @@
+2026-12-08 15:24:55,961 [INFO] [<module>:99] Error analysis started
+2026-12-08 15:24:56,355 [INFO] [load_data_and_model:39] Loaded LogisticRegression and 179 test passengers
+2026-12-08 15:24:56,355 [INFO] [<module>:102] Step 1: Mark every test passenger right or wrong
+2026-12-08 15:24:56,363 [INFO] [build_error_table:56] Overall error rate: 16.8% (30 wrong out of 179)
+2026-12-08 15:24:56,363 [INFO] [build_error_table:58] Error types: {'correct': 149, 'false_negative': 20, 'false_positive': 10}
+2026-12-08 15:24:56,363 [INFO] [<module>:105] Step 2: Error rate per class x sex group
+2026-12-08 15:24:56,369 [INFO] [group_summary:71] Errors by group:
+               passengers  errors  error_rate  false_pos  false_neg  actual_survival
+Pclass Sex                                                                          
+1      female          15       1       0.067          1          0            0.933
+       male            30      11       0.367          3          8            0.367
+2      female          18       1       0.056          1          0            0.944
+       male            16       2       0.125          0          2            0.188
+3      female          28       9       0.321          5          4            0.500
+       male            72       6       0.083          0          6            0.139
+2026-12-08 15:24:56,471 [INFO] [plot_heatmap:95] Saved error_heatmap.png
+2026-12-08 15:24:56,472 [INFO] [<module>:109] Step 3: Save results
+2026-12-08 15:24:56,473 [INFO] [<module>:112] Worst group: Class 1 male (37% wrong)
+2026-12-08 15:24:56,473 [INFO] [<module>:114] Error analysis finished
