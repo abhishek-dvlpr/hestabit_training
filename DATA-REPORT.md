@@ -42,7 +42,7 @@
     | **Column** | **Missing** | **Missing %** | Fix |
     | --- | --- | --- | --- |
     | Cabin | 687 | 77.1 | Too Sparse data to fix, but can use to say if person had cabin or not. |
-    | Age | 177 | 19.9 | Use Mean for filling the values, as age is important and mean provides an average age. |
+    | Age | 177 | 19.9 | Use Median for filling the values, as age is important and median provides a reasonable age. |
     | Embarked | 2 | 0.2 | Use Mode to fill the values, using most common embarked port |
 - **Outliers**
     - **Columns checked:** `Age`, `Fare`, `SibSp`, `Parch`. These are the only columns that measure a real quantity, so only they can have outliers.

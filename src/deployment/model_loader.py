@@ -31,14 +31,17 @@ class ModelBundle:
 
     def prepare(self, passenger: dict) -> pd.DataFrame:
         df = pd.DataFrame([passenger])                       # 1 passenger -> 1 row
-        df = create_features(df)                             # Day 2 features
+        df = create_features(df)    
+                                 # Day 2 features
         encoded = pd.DataFrame(                              # saved encoder: transform only
             self.encoder.transform(df[CATEGORICAL_COLS]),
             columns=self.encoder.get_feature_names_out(CATEGORICAL_COLS),
             index=df.index,
         ).astype(int)
+        
         df = pd.concat([df.drop(columns=CATEGORICAL_COLS), encoded], axis=1)
         df[SCALE_COLS] = self.scaler.transform(df[SCALE_COLS])  # saved scaler: transform only
+        
         return df[self.features]                             # selected columns, same order
 
     def predict(self, passenger: dict) -> tuple[int, float]:

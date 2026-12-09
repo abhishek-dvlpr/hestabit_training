@@ -1,0 +1,5 @@
+
+data_pipeline:
+  raw_data: data/raw/titanic.csv
+  processed_data: data/processed/final.csv
+  log_file: logs/data_pipeline.log
