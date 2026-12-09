@@ -664,3 +664,252 @@ Parch                  16
 2026-12-07 21:28:53,634 [INFO] [compare_feature_sets:120] MI top               (13 features): CV accuracy 0.8202
 2026-12-07 21:28:53,684 [INFO] [compare_feature_sets:120] RFE selected         (13 features): CV accuracy 0.8314
 2026-12-07 21:28:53,684 [INFO] [<module>:148] Feature selection pipeline completed
+2026-12-09 19:44:32,295 [INFO] [load_data:39] Loaded X_train (712, 29)
+2026-12-09 19:44:32,297 [INFO] [<module>:123] After correlation step: (712, 29)
+2026-12-09 19:44:32,299 [INFO] [drop_correlated:75] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-09 19:44:32,302 [INFO] [drop_correlated:80] Top correlated pairs:
+Fare      Fare_log          0.91
+IsChild   AgeGroup_child    0.90
+SibSp     FamilySize        0.87
+Sex_male  Title_Mr          0.87
+Parch     FamilySize        0.79
+2026-12-09 19:44:32,302 [INFO] [drop_correlated:81] Dropped by correlation: ['Fare_log']
+2026-12-09 19:44:32,303 [INFO] [<module>:126] After correlation step: (712, 28)
+2026-12-09 19:44:32,303 [INFO] [<module>:128] Step 2: Mutual information
+2026-12-09 19:44:32,368 [INFO] [mutual_information:49] Mutual information top 5: {'Title_Mr': 0.182, 'Fare': 0.156, 'Sex_male': 0.134, 'FarePerPerson': 0.134, 'Age_x_Pclass': 0.102}
+2026-12-09 19:44:32,368 [INFO] [mutual_information:50] Features with MI = 0: ['IsMother', 'Title_Rare', 'Embarked_Q', 'AgeGroup_child', 'Sex_Pclass_female_3']
+2026-12-09 19:44:32,511 [INFO] [mutual_information:60] MI plot saved to /home/abhisheksingh/Training/Week1/Project/src/features/mutual_information.png
+2026-12-09 19:44:32,512 [INFO] [<module>:130] All MI scores:
+Title_Mr               0.182
+Fare                   0.156
+Sex_male               0.134
+FarePerPerson          0.134
+Age_x_Pclass           0.102
+Title_Miss             0.086
+Sex_Pclass_male_3      0.082
+Has_Cabin              0.072
+FamilySize             0.062
+Sex_Pclass_female_2    0.060
+Title_Mrs              0.059
+Pclass                 0.054
+NameLength             0.050
+Age                    0.037
+Parch                  0.034
+Sex_Pclass_male_2      0.033
+AgeGroup_senior        0.026
+Embarked_S             0.026
+IsChild                0.023
+SibSp                  0.023
+IsAlone                0.016
+AgeGroup_teen          0.015
+Sex_Pclass_male_1      0.008
+IsMother               0.000
+Title_Rare             0.000
+Embarked_Q             0.000
+AgeGroup_child         0.000
+Sex_Pclass_female_3    0.000
+2026-12-09 19:44:32,512 [INFO] [<module>:132] Step 3: RFE
+2026-12-09 19:44:33,022 [INFO] [rfe_selection:102] RFE best number of features: 13
+2026-12-09 19:44:33,022 [INFO] [rfe_selection:103] RFE selected: ['Pclass', 'Age', 'Fare', 'Has_Cabin', 'FamilySize', 'Sex_male', 'Embarked_S', 'Title_Mr', 'Title_Rare', 'Sex_Pclass_female_2', 'Sex_Pclass_female_3', 'Sex_Pclass_male_1', 'Sex_Pclass_male_2']
+2026-12-09 19:44:33,023 [INFO] [rfe_selection:104] RFE ranking:
+Pclass                  1
+Age                     1
+Has_Cabin               1
+Fare                    1
+FamilySize              1
+Embarked_S              1
+Sex_male                1
+Title_Mr                1
+Sex_Pclass_female_3     1
+Sex_Pclass_female_2     1
+Sex_Pclass_male_2       1
+Sex_Pclass_male_1       1
+Title_Rare              1
+AgeGroup_child          2
+AgeGroup_teen           3
+Embarked_Q              4
+NameLength              5
+SibSp                   6
+Sex_Pclass_male_3       7
+Title_Mrs               8
+Title_Miss              9
+IsChild                10
+IsMother               11
+IsAlone                12
+FarePerPerson          13
+AgeGroup_senior        14
+Age_x_Pclass           15
+Parch                  16
+2026-12-09 19:44:33,023 [INFO] [<module>:134] Selected features by RFE: ['Pclass', 'Age', 'Fare', 'Has_Cabin', 'FamilySize', 'Sex_male', 'Embarked_S', 'Title_Mr', 'Title_Rare', 'Sex_Pclass_female_2', 'Sex_Pclass_female_3', 'Sex_Pclass_male_1', 'Sex_Pclass_male_2']
+2026-12-09 19:44:33,023 [INFO] [<module>:136] Step 4: Compare feature sets
+2026-12-09 19:44:33,059 [INFO] [compare_feature_sets:117] All features         (29 features): CV accuracy 0.8216
+2026-12-09 19:44:33,092 [INFO] [compare_feature_sets:117] After correlation    (28 features): CV accuracy 0.8202
+2026-12-09 19:44:33,123 [INFO] [compare_feature_sets:117] MI top               (13 features): CV accuracy 0.8202
+2026-12-09 19:44:33,154 [INFO] [compare_feature_sets:117] RFE selected         (13 features): CV accuracy 0.8314
+2026-12-09 19:44:33,154 [INFO] [<module>:145] Feature selection pipeline completed
+2026-12-09 19:46:59,138 [INFO] [load_data:39] Loaded X_train (712, 29)
+2026-12-09 19:46:59,138 [INFO] [<module>:123] After correlation step: (712, 29)
+2026-12-09 19:46:59,140 [INFO] [drop_correlated:75] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-09 19:46:59,143 [INFO] [drop_correlated:80] Top correlated pairs:
+Fare      Fare_log          0.91
+IsChild   AgeGroup_child    0.90
+SibSp     FamilySize        0.87
+Sex_male  Title_Mr          0.87
+Parch     FamilySize        0.79
+2026-12-09 19:46:59,143 [INFO] [drop_correlated:81] Dropped by correlation: ['Fare_log']
+2026-12-09 19:46:59,144 [INFO] [<module>:126] After correlation step: (712, 28)
+2026-12-09 19:46:59,144 [INFO] [<module>:128] Step 2: Mutual information
+2026-12-09 19:46:59,210 [INFO] [mutual_information:49] Mutual information top 5: {'Title_Mr': 0.182, 'Fare': 0.156, 'Sex_male': 0.134, 'FarePerPerson': 0.134, 'Age_x_Pclass': 0.102}
+2026-12-09 19:46:59,210 [INFO] [mutual_information:50] Features with MI = 0: ['IsMother', 'Title_Rare', 'Embarked_Q', 'AgeGroup_child', 'Sex_Pclass_female_3']
+2026-12-09 19:46:59,351 [INFO] [mutual_information:60] MI plot saved to /home/abhisheksingh/Training/Week1/Project/src/features/mutual_information.png
+2026-12-09 19:46:59,352 [INFO] [<module>:130] All MI scores:
+Title_Mr               0.182
+Fare                   0.156
+Sex_male               0.134
+FarePerPerson          0.134
+Age_x_Pclass           0.102
+Title_Miss             0.086
+Sex_Pclass_male_3      0.082
+Has_Cabin              0.072
+FamilySize             0.062
+Sex_Pclass_female_2    0.060
+Title_Mrs              0.059
+Pclass                 0.054
+NameLength             0.050
+Age                    0.037
+Parch                  0.034
+Sex_Pclass_male_2      0.033
+AgeGroup_senior        0.026
+Embarked_S             0.026
+IsChild                0.023
+SibSp                  0.023
+IsAlone                0.016
+AgeGroup_teen          0.015
+Sex_Pclass_male_1      0.008
+IsMother               0.000
+Title_Rare             0.000
+Embarked_Q             0.000
+AgeGroup_child         0.000
+Sex_Pclass_female_3    0.000
+2026-12-09 19:46:59,352 [INFO] [<module>:132] Step 3: RFE
+2026-12-09 19:46:59,869 [INFO] [rfe_selection:102] RFE best number of features: 13
+2026-12-09 19:46:59,869 [INFO] [rfe_selection:103] RFE selected: ['Pclass', 'Age', 'Fare', 'Has_Cabin', 'FamilySize', 'Sex_male', 'Embarked_S', 'Title_Mr', 'Title_Rare', 'Sex_Pclass_female_2', 'Sex_Pclass_female_3', 'Sex_Pclass_male_1', 'Sex_Pclass_male_2']
+2026-12-09 19:46:59,869 [INFO] [rfe_selection:104] RFE ranking:
+Pclass                  1
+Age                     1
+Has_Cabin               1
+Fare                    1
+FamilySize              1
+Embarked_S              1
+Sex_male                1
+Title_Mr                1
+Sex_Pclass_female_3     1
+Sex_Pclass_female_2     1
+Sex_Pclass_male_2       1
+Sex_Pclass_male_1       1
+Title_Rare              1
+AgeGroup_child          2
+AgeGroup_teen           3
+Embarked_Q              4
+NameLength              5
+SibSp                   6
+Sex_Pclass_male_3       7
+Title_Mrs               8
+Title_Miss              9
+IsChild                10
+IsMother               11
+IsAlone                12
+FarePerPerson          13
+AgeGroup_senior        14
+Age_x_Pclass           15
+Parch                  16
+2026-12-09 19:46:59,869 [INFO] [<module>:134] Selected features by RFE: ['Pclass', 'Age', 'Fare', 'Has_Cabin', 'FamilySize', 'Sex_male', 'Embarked_S', 'Title_Mr', 'Title_Rare', 'Sex_Pclass_female_2', 'Sex_Pclass_female_3', 'Sex_Pclass_male_1', 'Sex_Pclass_male_2']
+2026-12-09 19:46:59,870 [INFO] [<module>:136] Step 4: Compare feature sets
+2026-12-09 19:46:59,907 [INFO] [compare_feature_sets:117] All features         (29 features): CV accuracy 0.8216
+2026-12-09 19:46:59,940 [INFO] [compare_feature_sets:117] After correlation    (28 features): CV accuracy 0.8202
+2026-12-09 19:46:59,967 [INFO] [compare_feature_sets:117] MI top               (13 features): CV accuracy 0.8202
+2026-12-09 19:46:59,995 [INFO] [compare_feature_sets:117] RFE selected         (13 features): CV accuracy 0.8314
+2026-12-09 19:46:59,995 [INFO] [<module>:145] Feature selection pipeline completed
+2026-12-09 19:47:52,478 [INFO] [load_data:39] Loaded X_train (712, 29)
+2026-12-09 19:47:52,478 [INFO] [<module>:123] After correlation step: (712, 29)
+2026-12-09 19:47:52,480 [INFO] [drop_correlated:75] Fare & Fare_log: correlation 0.91 -> dropping Fare_log
+2026-12-09 19:47:52,484 [INFO] [drop_correlated:80] Top correlated pairs:
+Fare      Fare_log          0.91
+IsChild   AgeGroup_child    0.90
+SibSp     FamilySize        0.87
+Sex_male  Title_Mr          0.87
+Parch     FamilySize        0.79
+2026-12-09 19:47:52,484 [INFO] [drop_correlated:81] Dropped by correlation: ['Fare_log']
+2026-12-09 19:47:52,484 [INFO] [<module>:126] After correlation step: (712, 28)
+2026-12-09 19:47:52,484 [INFO] [<module>:128] Step 2: Mutual information
+2026-12-09 19:47:52,550 [INFO] [mutual_information:49] Mutual information top 5: {'Title_Mr': 0.182, 'Fare': 0.156, 'Sex_male': 0.134, 'FarePerPerson': 0.134, 'Age_x_Pclass': 0.102}
+2026-12-09 19:47:52,550 [INFO] [mutual_information:50] Features with MI = 0: ['IsMother', 'Title_Rare', 'Embarked_Q', 'AgeGroup_child', 'Sex_Pclass_female_3']
+2026-12-09 19:47:52,693 [INFO] [mutual_information:60] MI plot saved to /home/abhisheksingh/Training/Week1/Project/src/features/mutual_information.png
+2026-12-09 19:47:52,694 [INFO] [<module>:130] All MI scores:
+Title_Mr               0.182
+Fare                   0.156
+Sex_male               0.134
+FarePerPerson          0.134
+Age_x_Pclass           0.102
+Title_Miss             0.086
+Sex_Pclass_male_3      0.082
+Has_Cabin              0.072
+FamilySize             0.062
+Sex_Pclass_female_2    0.060
+Title_Mrs              0.059
+Pclass                 0.054
+NameLength             0.050
+Age                    0.037
+Parch                  0.034
+Sex_Pclass_male_2      0.033
+AgeGroup_senior        0.026
+Embarked_S             0.026
+IsChild                0.023
+SibSp                  0.023
+IsAlone                0.016
+AgeGroup_teen          0.015
+Sex_Pclass_male_1      0.008
+IsMother               0.000
+Title_Rare             0.000
+Embarked_Q             0.000
+AgeGroup_child         0.000
+Sex_Pclass_female_3    0.000
+2026-12-09 19:47:52,694 [INFO] [<module>:132] Step 3: RFE
+2026-12-09 19:47:53,719 [INFO] [rfe_selection:102] RFE best number of features: 13
+2026-12-09 19:47:53,719 [INFO] [rfe_selection:103] RFE selected: ['Pclass', 'Age', 'Fare', 'Has_Cabin', 'FamilySize', 'Sex_male', 'Embarked_S', 'Title_Mr', 'Title_Rare', 'Sex_Pclass_female_2', 'Sex_Pclass_female_3', 'Sex_Pclass_male_1', 'Sex_Pclass_male_2']
+2026-12-09 19:47:53,719 [INFO] [rfe_selection:104] RFE ranking:
+Pclass                  1
+Age                     1
+Has_Cabin               1
+Fare                    1
+FamilySize              1
+Embarked_S              1
+Sex_male                1
+Title_Mr                1
+Sex_Pclass_female_3     1
+Sex_Pclass_female_2     1
+Sex_Pclass_male_2       1
+Sex_Pclass_male_1       1
+Title_Rare              1
+AgeGroup_child          2
+AgeGroup_teen           3
+Embarked_Q              4
+NameLength              5
+SibSp                   6
+Sex_Pclass_male_3       7
+Title_Mrs               8
+Title_Miss              9
+IsChild                10
+IsMother               11
+IsAlone                12
+FarePerPerson          13
+AgeGroup_senior        14
+Age_x_Pclass           15
+Parch                  16
+2026-12-09 19:47:53,719 [INFO] [<module>:134] Selected features by RFE: ['Pclass', 'Age', 'Fare', 'Has_Cabin', 'FamilySize', 'Sex_male', 'Embarked_S', 'Title_Mr', 'Title_Rare', 'Sex_Pclass_female_2', 'Sex_Pclass_female_3', 'Sex_Pclass_male_1', 'Sex_Pclass_male_2']
+2026-12-09 19:47:53,719 [INFO] [<module>:136] Step 4: Compare feature sets
+2026-12-09 19:47:53,787 [INFO] [compare_feature_sets:117] All features         (29 features): CV accuracy 0.8216
+2026-12-09 19:47:53,851 [INFO] [compare_feature_sets:117] After correlation    (28 features): CV accuracy 0.8202
+2026-12-09 19:47:53,899 [INFO] [compare_feature_sets:117] MI top               (13 features): CV accuracy 0.8202
+2026-12-09 19:47:53,951 [INFO] [compare_feature_sets:117] RFE selected         (13 features): CV accuracy 0.8314
+2026-12-09 19:47:53,951 [INFO] [<module>:145] Feature selection pipeline completed

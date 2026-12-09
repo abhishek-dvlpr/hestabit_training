@@ -10,3 +10,9 @@ build_features:
   encoder: models/encoder.pkl
   scaler: models/scaler.pkl
   log_file: logs/feature_pipeline.log
+
+feature_selector:
+  input_dir: data/processed/features
+  selected_features: features/feature_list.json
+  mi_plot: features/mutual_information.png
+  log_file: logs/feature_selector_pipeline.log

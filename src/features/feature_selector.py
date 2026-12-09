@@ -1,29 +1,43 @@
 import json
-import logging
-import numpy as np
+import sys
 from pathlib import Path
+
+import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.model_selection import StratifiedKFold, cross_val_score
-from sklearn.feature_selection import RFECV
+import yaml
+from sklearn.feature_selection import RFECV, mutual_info_classif
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from sklearn.feature_selection import mutual_info_classif
 
-import os
-import joblib
-from sklearn.preprocessing import OneHotEncoder
-
-from sklearn.preprocessing import StandardScaler
-
+# Paths
 SRC = Path(__file__).resolve().parents[1]
-LOG_FILE = SRC / "logs" / "feature_selector_pipeline.log"
+sys.path.insert(0, str(SRC))        # taaki utils import ho sake
+
+from utils.logger import get_logger  # noqa: E402
+
+# config.yaml se paths padho
+with open(SRC / "config" / "config.yaml") as f:
+    config = yaml.safe_load(f)["feature_selector"]
+
+DATA_DIR = SRC / config["input_dir"]                    # Day 2 ki train/test files
+SELECTED_PATH = SRC / config["selected_features"]       # chune hue features yahan save honge
+MI_PLOT_PATH = SRC / config["mi_plot"]
+LOG_FILE = SRC / config["log_file"]
+
+log = get_logger(__name__, LOG_FILE)
 
 RANDOM_STATE = 42
-MI_PLOT_PATH = "mutual_information.png"
+CORR_THRESHOLD = 0.9   # isse zyada = do features almost same
+
+def load_data():
+    X_train = pd.read_csv(f"{DATA_DIR}/X_train_scaled.csv")
+    y_train = pd.read_csv(f"{DATA_DIR}/y_train.csv").squeeze("columns")
+    log.info(f"Loaded X_train {X_train.shape}")
+    return X_train, y_train
 
 
 def mutual_information(X_train, y_train):
@@ -46,23 +60,6 @@ def mutual_information(X_train, y_train):
     log.info(f"MI plot saved to {MI_PLOT_PATH}")
 
     return mi
-
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] [%(funcName)s:%(lineno)d] %(message)s",
-    handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()]
-)
-log = logging.getLogger(__name__)
-
-DATA_DIR = "../data/processed/features"
-CORR_THRESHOLD = 0.9   # isse zyada = do features almost same
-
-def load_data():
-    X_train = pd.read_csv(f"{DATA_DIR}/X_train_scaled.csv")
-    y_train = pd.read_csv(f"{DATA_DIR}/y_train.csv").squeeze("columns")
-    log.info(f"Loaded X_train {X_train.shape}")
-    return X_train, y_train
 
 def drop_correlated(X_train, threshold=CORR_THRESHOLD):
     # 1. Har do features ke beech correlation (minus sign hata ke)
@@ -146,5 +143,5 @@ if __name__ == "__main__":
         "RFE selected": selected_features,
     })
     log.info("Feature selection pipeline completed")
-    with open("selected_features.json", "w") as f:
+    with open(SELECTED_PATH, "w") as f:
         json.dump(selected_features, f, indent=2)
