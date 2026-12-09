@@ -1,6 +1,7 @@
 import json
-import logging
 from pathlib import Path
+import sys
+import yaml
 
 import joblib
 import pandas as pd
@@ -17,23 +18,27 @@ from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.neural_network import MLPClassifier
 from xgboost import XGBClassifier
 
+# Paths
 SRC = Path(__file__).resolve().parents[1]
-DATA_DIR = SRC / "data" / "processed" / "features"
-FEATURES_PATH = SRC /"features"/"selected_features.json"
-MODEL_PATH = SRC / "models" / "best_model.pkl"
-EVAL_DIR = SRC / "evaluation"
-LOG_FILE = SRC / "logs" / "training_pipeline.log"
+sys.path.insert(0, str(SRC))        # taaki utils import ho sake
 
-for folder in [LOG_FILE.parent, MODEL_PATH.parent, EVAL_DIR]:
+from utils.logger import get_logger  # noqa: E402
+
+# config.yaml se paths padho
+with open(SRC / "config" / "config.yaml") as f:
+    config = yaml.safe_load(f)["train"]
+
+DATA_DIR = SRC / config["input_dir"]
+FEATURES_PATH = SRC / config["feature_list"]
+MODEL_PATH = SRC / config["model"]
+EVAL_DIR = SRC / config["eval_dir"]
+LOG_FILE = SRC / config["log_file"]
+
+# Folders na ho to bana do
+for folder in [MODEL_PATH.parent, EVAL_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
 
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] [%(funcName)s:%(lineno)d] %(message)s",
-    handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()]
-)
-log = logging.getLogger(__name__)
+log = get_logger(__name__, LOG_FILE)
 
 RANDOM_STATE = 42
 CV_FOLDS = 5

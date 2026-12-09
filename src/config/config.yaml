@@ -16,3 +16,10 @@ feature_selector:
   selected_features: features/feature_list.json
   mi_plot: features/mutual_information.png
   log_file: logs/feature_selector_pipeline.log
+
+train:
+  input_dir: data/processed/features
+  feature_list: features/feature_list.json
+  model: models/best_model.pkl
+  eval_dir: evaluation
+  log_file: logs/training_pipeline.log
