@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+pandas
+numpy
+scikit-learn==1.9.1   # SAME version you trained with: pip show scikit-learn
+joblib
+httpx
+pytest
+streamlit             # only for the optional dashboard

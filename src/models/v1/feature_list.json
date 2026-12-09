@@ -1,0 +1,15 @@
+[
+  "Pclass",
+  "Age",
+  "Fare",
+  "Has_Cabin",
+  "FamilySize",
+  "Sex_male",
+  "Embarked_S",
+  "Title_Mr",
+  "Title_Rare",
+  "Sex_Pclass_female_2",
+  "Sex_Pclass_female_3",
+  "Sex_Pclass_male_1",
+  "Sex_Pclass_male_2"
+]

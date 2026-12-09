@@ -1,0 +1,50 @@
+{
+  "live_rows": 200,
+  "data_drift": {
+    "Age": {
+      "psi": 3.38,
+      "status": "DRIFT",
+      "train_mean": 29.36,
+      "live_mean": 49.17
+    },
+    "Fare": {
+      "psi": 2.8954,
+      "status": "DRIFT",
+      "train_mean": 24.05,
+      "live_mean": 70.37
+    },
+    "SibSp": {
+      "psi": 0.0003,
+      "status": "OK",
+      "train_mean": 0.52,
+      "live_mean": 0.47
+    },
+    "Parch": {
+      "psi": 0.0099,
+      "status": "OK",
+      "train_mean": 0.38,
+      "live_mean": 0.34
+    },
+    "Pclass": {
+      "psi": 0.827,
+      "status": "DRIFT"
+    },
+    "Sex": {
+      "psi": 0.0013,
+      "status": "OK"
+    },
+    "Embarked": {
+      "psi": 0.0062,
+      "status": "OK"
+    },
+    "Has_Cabin": {
+      "psi": 0.0005,
+      "status": "OK"
+    }
+  },
+  "prediction_drift": {
+    "train_survival_rate": 0.384,
+    "live_predicted_survival_rate": 0.435,
+    "difference": 0.051
+  }
+}

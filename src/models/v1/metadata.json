@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "model_type": "LogisticRegression",
+  "registered_at": "2026-12-09T12:53:35",
+  "test_metrics": {
+    "accuracy": 0.8324,
+    "precision": 0.8305,
+    "recall": 0.7101,
+    "f1": 0.7656,
+    "roc_auc": 0.8692
+  }
+}

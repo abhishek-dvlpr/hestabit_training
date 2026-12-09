@@ -1,0 +1,10 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/
+notebooks/
+tests/
+logs/*.log
+prediction_logs.csv

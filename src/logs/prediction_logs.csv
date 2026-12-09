@@ -1,0 +1,3 @@
+timestamp,request_id,model_version,Pclass,Name,Sex,Age,SibSp,Parch,Fare,Embarked,Has_Cabin,prediction,probability,latency_ms
+2026-12-09T08:35:14+00:00,6292f0ad-cc13-433f-aff0-f835375ab401,v1,3,"Braund, Mr. Owen Harris",male,22.0,1,0,7.25,S,0,0,0.0807,32.44
+2026-12-09T08:35:24+00:00,e0237386-b3b0-40f1-af26-3429a050eebc,v1,3,"Braund, Ms. Owen Harris",male,22.0,1,0,7.25,S,0,1,0.5335,12.78
