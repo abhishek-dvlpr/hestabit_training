@@ -3,3 +3,10 @@ data_pipeline:
   raw_data: data/raw/titanic.csv
   processed_data: data/processed/final.csv
   log_file: logs/data_pipeline.log
+
+build_features:
+  input_data: data/processed/final.csv
+  output_dir: data/processed/features
+  encoder: models/encoder.pkl
+  scaler: models/scaler.pkl
+  log_file: logs/feature_pipeline.log

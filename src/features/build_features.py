@@ -1,27 +1,31 @@
-import logging
-import numpy as np
-from pathlib import Path
-import pandas as pd
-from sklearn.model_selection import train_test_split
-
 import os
+import sys
+from pathlib import Path
+
 import joblib
-from sklearn.preprocessing import OneHotEncoder
+import numpy as np
+import pandas as pd
+import yaml
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from sklearn.preprocessing import StandardScaler
-
+# Paths
 SRC = Path(__file__).resolve().parents[1]
-RAW = SRC / "data" / "raw" / "titanic.csv"
-INPUT_PATH = SRC / "data" / "processed" / "final.csv"
-LOG_FILE = SRC / "logs" / "feature_pipeline.log"
+sys.path.insert(0, str(SRC))        # so that utils can be imported
 
+from utils.logger import get_logger  # noqa: E402
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] [%(funcName)s:%(lineno)d] %(message)s",
-    handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()]
-)
-log = logging.getLogger(__name__)
+# Read paths from config.yaml
+with open(SRC / "config" / "config.yaml") as f:
+    config = yaml.safe_load(f)["build_features"]
+
+INPUT_PATH = SRC / config["input_data"]
+OUT_DIR = SRC / config["output_dir"]
+ENCODER_PATH = SRC / config["encoder"]
+SCALER_PATH = SRC / config["scaler"]
+LOG_FILE = SRC / config["log_file"]
+
+log = get_logger(__name__, LOG_FILE)
 
 TARGET = "Survived"
 
@@ -36,7 +40,6 @@ DROP_COLS = ["PassengerId", "Name", "Ticket"]
 # Text columns jinki values mein koi order nahi -> One-Hot
 CATEGORICAL_COLS = ["Sex", "Embarked", "Title", "AgeGroup", "Sex_Pclass"]
 
-ENCODER_PATH = "../models/encoder.pkl"
 
 # Sirf asli number wale columns scale honge.
 # 0/1 wale columns (Has_Cabin, IsAlone, IsChild, IsMother aur one-hot) scale nahi honge.
@@ -44,14 +47,14 @@ SCALE_COLS = [
     "Pclass", "Age", "SibSp", "Parch", "Fare", "Fare_log",
     "FarePerPerson", "FamilySize", "Age_x_Pclass", "NameLength",
 ]
-SCALER_PATH = "../models/scaler.pkl"
-OUT_DIR = "../data/processed/features"
 
+# Load cleaned data (final.csv)
 def load_data(path):
     df = pd.read_csv(path)
     log.info(f"Loaded data from {path}: {df.shape[0]} rows, {df.shape[1]} columns")
     return df
 
+# Create 11 new features
 def create_features(df):
     df = df.copy()
     n_cols_before = df.shape[1]
@@ -115,7 +118,7 @@ def create_features(df):
     return df
 
 
-
+# Split into train and test (80/20, same survival ratio in both)
 def split_data(df, target=TARGET, test_size=0.2, random_state=42):
     X = df.drop(columns=target)
     y = df[target]
@@ -128,19 +131,20 @@ def split_data(df, target=TARGET, test_size=0.2, random_state=42):
     return X_train, X_test, y_train, y_test
 
 
+# One-hot encode text columns
 def encode_features(X_train, X_test):
-    # 1. ID aur raw text columns hatao
+    # 1. Drop ID and raw text columns
     X_train = X_train.drop(columns=DROP_COLS)
     X_test = X_test.drop(columns=DROP_COLS)
     log.info(f"Dropped ID/text columns: {DROP_COLS}")
 
-    # 2. Encoder sirf TRAIN par fit karo (data leakage se bachne ke liye)
+    # 2. Fit encoder on train only (avoids data leakage)
     encoder = OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False)
     encoder.fit(X_train[CATEGORICAL_COLS])
     encoded_cols = encoder.get_feature_names_out(CATEGORICAL_COLS)
     log.info(f"Encoder fitted on train: {len(CATEGORICAL_COLS)} columns -> {len(encoded_cols)} one-hot columns")
 
-    # 3. Wahi encoder train aur test dono par lagao
+    # 3. Apply the same encoder to train and test
     def apply(X):
         encoded = pd.DataFrame(
             encoder.transform(X[CATEGORICAL_COLS]),
@@ -152,7 +156,7 @@ def encode_features(X_train, X_test):
     X_test_enc = apply(X_test)
     log.info(f"After encoding: train {X_train_enc.shape}, test {X_test_enc.shape}")
 
-    # 4. Encoder save karo (Day 5 ki API mein naye passenger ko isi se encode karenge)
+    # 4. Save encoder (used by the API on Day 5)
     os.makedirs(os.path.dirname(ENCODER_PATH), exist_ok=True)
     joblib.dump(encoder, ENCODER_PATH)
     log.info(f"Encoder saved to {ENCODER_PATH}")
@@ -161,29 +165,29 @@ def encode_features(X_train, X_test):
 
 
 
-
+# Scale numeric columns
 def scale_features(X_train, X_test):
     X_train = X_train.copy()
     X_test = X_test.copy()
 
-    # 1. Scaler sirf TRAIN par fit karo
+    # 1. Fit scaler on train only
     scaler = StandardScaler()
     scaler.fit(X_train[SCALE_COLS])
     log.info(f"Scaler fitted on train for {len(SCALE_COLS)} numeric columns")
 
-    # 2. Wahi scaler train aur test dono par lagao
+    # 2. Apply the same scaler to train and test
     X_train[SCALE_COLS] = scaler.transform(X_train[SCALE_COLS])
     X_test[SCALE_COLS] = scaler.transform(X_test[SCALE_COLS])
     log.info(f"After scaling: train {X_train.shape}, test {X_test.shape}")
 
-    # 3. Scaler save karo (Day 5 ki API ke liye)
+    # 3. Save scaler (used by the API on Day 5)
     os.makedirs(os.path.dirname(SCALER_PATH), exist_ok=True)
     joblib.dump(scaler, SCALER_PATH)
     log.info(f"Scaler saved to {SCALER_PATH}")
 
     return X_train, X_test
 
-
+# Save train/test files (suffix = "encoded" or "scaled")
 def save_data(X_train, X_test, y_train, y_test, suffix):
     os.makedirs(OUT_DIR, exist_ok=True)
     X_train.to_csv(f"{OUT_DIR}/X_train_{suffix}.csv", index=False)
