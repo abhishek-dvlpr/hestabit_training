@@ -46,5 +46,14 @@
     "train_survival_rate": 0.384,
     "live_predicted_survival_rate": 0.435,
     "difference": 0.051
+  },
+  "accuracy_decay": {
+    "v1": {
+      "labelled_rows": 200,
+      "baseline_accuracy": 0.8324,
+      "live_accuracy": 0.83,
+      "drop": 0.0024,
+      "status": "OK"
+    }
   }
 }
